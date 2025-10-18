@@ -1,14 +1,15 @@
 import React, { useState, useEffect } from "react";
-import { Plus, Save, X, Edit, Trash2 } from "lucide-react";
+import { Plus, Save, X, Edit, Trash2, Star } from "lucide-react";
 import axios from "axios";
 
-const API_URL = "http://localhost:5005/api/testimonials";
+const API_URL = "https://maruthifurniture.in/api/testimonials";
 
 const AdminTestimonials = () => {
   const [form, setForm] = useState({
     text: "",
     name: "",
     designation: "",
+    rating: 5,
   });
   const [data, setData] = useState([]);
   const [editingId, setEditingId] = useState(null);
@@ -34,6 +35,52 @@ const AdminTestimonials = () => {
     setForm({ ...form, [name]: value });
   };
 
+  // ✅ Handle rating change
+  const handleRatingChange = (rating) => {
+    setForm({ ...form, rating });
+  };
+
+  // ✅ Render star rating input
+  const renderStarRating = () => {
+    return (
+      <div className="flex space-x-1">
+        {[1, 2, 3, 4, 5].map((star) => (
+          <button
+            key={star}
+            type="button"
+            onClick={() => handleRatingChange(star)}
+            className={`p-1 rounded ${
+              star <= form.rating
+                ? "text-yellow-400"
+                : "text-gray-300"
+            } hover:text-yellow-400 transition-colors`}
+          >
+            <Star className="w-6 h-6 fill-current" />
+          </button>
+        ))}
+        <span className="ml-2 text-sm text-gray-600">
+          {form.rating} star{form.rating !== 1 ? "s" : ""}
+        </span>
+      </div>
+    );
+  };
+
+  // ✅ Render star display
+  const renderStarDisplay = (rating) => {
+    return (
+      <div className="flex space-x-1">
+        {[1, 2, 3, 4, 5].map((star) => (
+          <Star
+            key={star}
+            className={`w-4 h-4 ${
+              star <= rating ? "text-yellow-400 fill-current" : "text-gray-300"
+            }`}
+          />
+        ))}
+      </div>
+    );
+  };
+
   // ✅ Save or Update
   const handleSave = async () => {
     try {
@@ -55,6 +102,7 @@ const AdminTestimonials = () => {
       text: item.text,
       name: item.name,
       designation: item.designation,
+      rating: item.rating || 5,
     });
     setEditingId(item._id);
     setShowForm(true);
@@ -72,7 +120,7 @@ const AdminTestimonials = () => {
 
   // ✅ Reset form
   const resetForm = () => {
-    setForm({ text: "", name: "", designation: "" });
+    setForm({ text: "", name: "", designation: "", rating: 5 });
     setEditingId(null);
     setShowForm(false);
   };
@@ -134,6 +182,11 @@ const AdminTestimonials = () => {
               />
             </div>
 
+            <div>
+              <label className="block font-semibold mb-1">Rating</label>
+              {renderStarRating()}
+            </div>
+
             <div className="flex space-x-3">
               <button
                 onClick={handleSave}
@@ -160,6 +213,7 @@ const AdminTestimonials = () => {
                 <th className="p-3">Text</th>
                 <th className="p-3">Name</th>
                 <th className="p-3">Designation</th>
+                <th className="p-3">Rating</th>
                 <th className="p-3">Actions</th>
               </tr>
             </thead>
@@ -169,6 +223,7 @@ const AdminTestimonials = () => {
                   <td className="p-3">{item.text}</td>
                   <td className="p-3 font-semibold">{item.name}</td>
                   <td className="p-3">{item.designation}</td>
+                  <td className="p-3">{renderStarDisplay(item.rating || 5)}</td>
                   <td className="p-3">
                     <div className="flex space-x-2">
                       <button
@@ -190,7 +245,7 @@ const AdminTestimonials = () => {
 
               {data.length === 0 && (
                 <tr>
-                  <td colSpan="4" className="text-center p-4 text-gray-500">
+                  <td colSpan="5" className="text-center p-4 text-gray-500">
                     No testimonials found.
                   </td>
                 </tr>

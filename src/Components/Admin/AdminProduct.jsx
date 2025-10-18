@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from "react";
 import axios from "axios";
 import { Plus, Save, X, Edit, Trash2 } from "lucide-react";
 
-const API_URL = "https://marutifurniture.onrender.com/api/products";
+const API_URL = "https://maruthifurniture.in/api/products";
 
 const AdminProduct = () => {
   const [data, setData] = useState([]);
@@ -107,9 +107,7 @@ const AdminProduct = () => {
       paragraph: item.paragraph || "",
       features: item.features || [],
       newFeature: "",
-      image: item.image
-        ? `https://marutifurniture.onrender.com/products/${item.image}`
-        : "",
+      image: item.image ? `https://maruthifurniture.in/products/${item.image}` : "",
       file: null,
     });
     setEditingIndex(index);
@@ -305,7 +303,7 @@ const AdminProduct = () => {
                   <td className="px-4 py-3">
                     {item.image && (
                       <img
-                        src={`https://marutifurniture.onrender.com/products/${item.image}`}
+                        src={`https://maruthifurniture.in/products/${item.image}`}
                         alt={item.title}
                         className="w-12 h-12 object-cover rounded border"
                       />

@@ -12,7 +12,7 @@ export default function Footer() {
   return (
     <footer className="bg-muted border-t border-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {/* Company Info */}
           <div className="space-y-4">
             <h3 className="text-xl font-bold text-primary">
@@ -81,38 +81,6 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Product Categories */}
-          <div className="space-y-4">
-            <h4 className="text-lg font-semibold text-foreground">
-              Categories
-            </h4>
-            <div className="space-y-2">
-              <Link
-                to="/products/sofas"
-                className="block text-muted-foreground hover:text-primary transition-colors text-sm"
-              >
-                Sofas & Seating
-              </Link>
-              <Link
-                to="/products/dining"
-                className="block text-muted-foreground hover:text-primary transition-colors text-sm"
-              >
-                Dining Sets
-              </Link>
-              <Link
-                to="/products/bedroom"
-                className="block text-muted-foreground hover:text-primary transition-colors text-sm"
-              >
-                Bedroom
-              </Link>
-              <Link
-                to="/products/storage"
-                className="block text-muted-foreground hover:text-primary transition-colors text-sm"
-              >
-                Storage Solutions
-              </Link>
-            </div>
-          </div>
 
           {/* Contact Info */}
           <div className="space-y-4">
@@ -130,12 +98,12 @@ export default function Footer() {
               </div>
               <div className="flex items-center space-x-3">
                 <Phone className="h-5 w-5 text-primary flex-shrink-0" />
-                <p className="text-muted-foreground text-sm">+91 9108899748</p>
+                <p className="text-muted-foreground text-sm">+91 9739477196</p>
               </div>
               <div className="flex items-center space-x-3">
                 <Mail className="h-5 w-5 text-primary flex-shrink-0" />
                 <p className="text-muted-foreground text-sm">
-                  tanmayiconsulting@gmail.com
+                  marutifurniture2000@gmail.com
                 </p>
               </div>
             </div>

@@ -18,7 +18,7 @@ const Home = () => {
   useEffect(() => {
     const fetchTestimonials = async () => {
       try {
-        const res = await axios.get("http://localhost:5005/api/testimonials");
+        const res = await axios.get("https://maruthifurniture.in/api/testimonials");
         setTestimonialData(res.data);
       } catch (error) {
         console.log("Error fetching testimonials:", error);
@@ -28,14 +28,14 @@ const Home = () => {
             _id: "1",
             name: "John Doe",
             designation: "Home Owner",
-            text: "Excellent quality furniture that transformed our living space completely!"
+            text: "Excellent quality furniture that transformed our living space completely!",
           },
           {
-            _id: "2", 
+            _id: "2",
             name: "Sarah Smith",
             designation: "Interior Designer",
-            text: "The craftsmanship and attention to detail is remarkable. Highly recommended!"
-          }
+            text: "The craftsmanship and attention to detail is remarkable. Highly recommended!",
+          },
         ]);
       }
     };
@@ -60,10 +60,10 @@ const Home = () => {
     const fetchBanners = async () => {
       try {
         setLoading(true);
-        const res = await axios.get("http://localhost:5005/api/banners");
+        const res = await axios.get("https://maruthifurniture.in/api/banners");
         console.log("Banners data:", res.data);
         setBanners(res.data);
-        
+
         if (res.data.length > 0) {
           setCurrentIndex(0);
         }
@@ -115,67 +115,67 @@ const Home = () => {
   return (
     <div className="min-h-screen bg-white">
       {/* ✅ Hero Section - Only backend banners */}
-   <section className="relative w-full h-[500px] overflow-hidden">
-  {banners.length > 0 ? (
-    banners.map((item, index) => (
-      <div
-        key={item._id || index}
-        className={`absolute inset-0 transition-opacity duration-1000 ${
-          index === currentIndex ? "opacity-100" : "opacity-0"
-        }`}
-      >
-        {/* Background image */}
-        <img
-          src={`http://localhost:5005/banner/${item.image}`}
-          alt={`Hero ${index + 1}`}
-          className="w-full h-full object-cover absolute inset-0 z-0"
-        />
-
-        {/* Dark overlay (for text readability) */}
-        <div className="absolute inset-0 bg-gradient-to-r from-black/50 via-black/30 to-transparent z-10"></div>
-
-        {/* ✅ Text content (above image + overlay) */}
-        <div className="relative z-20 flex items-center justify-start h-full pl-8 md:pl-16">
-          <div className="text-white max-w-lg">
-            <p
-              className="text-6xl md:text-8xl lg:text-9xl font-light italic opacity-90 mb-4"
-              style={{ fontFamily: "serif", lineHeight: "1.1" }}
+      <section className="relative w-full h-[500px] overflow-hidden">
+        {banners.length > 0 ? (
+          banners.map((item, index) => (
+            <div
+              key={item._id || index}
+              className={`absolute inset-0 transition-opacity duration-1000 ${
+                index === currentIndex ? "opacity-100" : "opacity-0"
+              }`}
             >
-              {item.title}
-            </p>
-            <p className="text-2xl md:text-3xl font-light mb-6 opacity-80">
-              {item.text}
-            </p>
-            <p className="text-lg md:text-xl opacity-70 leading-relaxed mb-8 max-w-md">
-              {item.description}
-            </p>
-          </div>
-        </div>
-      </div>
-    ))
-  ) : (
-    <div className="absolute inset-0 bg-gray-200 flex items-center justify-center">
-      <div className="text-center text-gray-600">
-        <p className="text-xl">No banners available</p>
-      </div>
-    </div>
-  )}
+              {/* Background image */}
+              <img
+                src={`https://maruthifurniture.in/banner/${item.image}`}
+                alt={`Hero ${index + 1}`}
+                className="w-full h-full object-cover absolute inset-0 z-0"
+              />
 
-  {/* Navigation dots */}
-  {banners.length > 1 && (
-    <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2 z-30">
-      {banners.map((_, index) => (
-        <button
-          key={index}
-          className={`w-3 h-3 rounded-full transition-all duration-300 ${
-            index === currentIndex ? "bg-white" : "bg-white/50"
-          }`}
-          onClick={() => setCurrentIndex(index)}
-        />
-      ))}
-    </div>
-  )}
-</section>
+              {/* Dark overlay (for text readability) */}
+              <div className="absolute inset-0 bg-gradient-to-r from-black/50 via-black/30 to-transparent z-10"></div>
+
+              {/* ✅ Text content (above image + overlay) */}
+              <div className="relative z-20 flex items-center justify-start h-full pl-8 md:pl-16">
+                <div className="text-white max-w-lg">
+                  <p
+                    className="text-6xl md:text-8xl lg:text-9xl font-light italic opacity-90 mb-4"
+                    style={{ fontFamily: "serif", lineHeight: "1.1" }}
+                  >
+                    {item.title}
+                  </p>
+                  <p className="text-2xl md:text-3xl font-light mb-6 opacity-80">
+                    {item.text}
+                  </p>
+                  <p className="text-lg md:text-xl opacity-70 leading-relaxed mb-8 max-w-md">
+                    {item.description}
+                  </p>
+                </div>
+              </div>
+            </div>
+          ))
+        ) : (
+          <div className="absolute inset-0 bg-gray-200 flex items-center justify-center">
+            <div className="text-center text-gray-600">
+              <p className="text-xl">No banners available</p>
+            </div>
+          </div>
+        )}
+
+        {/* Navigation dots */}
+        {banners.length > 1 && (
+          <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2 z-30">
+            {banners.map((_, index) => (
+              <button
+                key={index}
+                className={`w-3 h-3 rounded-full transition-all duration-300 ${
+                  index === currentIndex ? "bg-white" : "bg-white/50"
+                }`}
+                onClick={() => setCurrentIndex(index)}
+              />
+            ))}
+          </div>
+        )}
+      </section>
 
       {/* ✅ Customer Testimonials Section */}
       <section className="bg-white py-16">
@@ -214,7 +214,9 @@ const Home = () => {
                 <button
                   onClick={() =>
                     setTestimonialIndex((prevIndex) =>
-                      prevIndex === 0 ? testimonialData.length - 1 : prevIndex - 1
+                      prevIndex === 0
+                        ? testimonialData.length - 1
+                        : prevIndex - 1
                     )
                   }
                   className="p-3 border border-gray-300 rounded-full hover:bg-gray-50 transition-colors duration-300"
@@ -237,7 +239,9 @@ const Home = () => {
                 <button
                   onClick={() =>
                     setTestimonialIndex((prevIndex) =>
-                      prevIndex === testimonialData.length - 1 ? 0 : prevIndex + 1
+                      prevIndex === testimonialData.length - 1
+                        ? 0
+                        : prevIndex + 1
                     )
                   }
                   className="p-3 border border-gray-300 rounded-full hover:bg-gray-50 transition-colors duration-300"
@@ -298,9 +302,9 @@ const Home = () => {
             >
               Start Your Project
             </button>
-            <button 
+            <button
               className="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold hover:bg-white hover:text-gray-900 transition-colors duration-300"
-              onClick={() => navigate('/products')}
+              onClick={() => navigate("/products")}
             >
               View More Work
             </button>
@@ -310,104 +314,84 @@ const Home = () => {
 
       {/* ✅ Contact Section */}
       <section className="bg-green-100/90 py-12 px-6">
-              <div className="container mx-auto grid md:grid-cols-4 gap-8">
-                <div>
-                  <h2 className="text-2xl font-bold text-gray-900 mb-4">
-                    Maruthi Furniture
-                  </h2>
-                  <p className="text-gray-600 mb-4">
-                    Crafting premium quality furniture for over 25 years. We transform
-                    houses into homes with our elegant and durable furniture
-                    collections.
-                  </p>
-                  <div className="flex space-x-4">
-                    <a href="#" className="text-gray-600 hover:text-gray-900">
-                      Facebook
-                    </a>
-                    <a href="#" className="text-gray-600 hover:text-gray-900">
-                      Instagram
-                    </a>
-                    <a href="#" className="text-gray-600 hover:text-gray-900">
-                      Twitter
-                    </a>
-                  </div>
-                </div>
-                <div>
-                  <h3 className="text-lg font-semibold text-gray-900 mb-4">
-                    Quick Links
-                  </h3>
-                  <ul className="space-y-2 text-gray-600">
-                    <li>
-                      <a href="#" className="hover:text-gray-900">
-                        Home
-                      </a>
-                    </li>
-      
-                    <li>
-                      <a href="#" className="hover:text-gray-900">
-                        Product
-                      </a>
-                    </li>
-                    <li>
-                      <a href="#" className="hover:text-gray-900">
-                        Services
-                      </a>
-                    </li>
-                    <li>
-                      <a href="#" className="hover:text-gray-900">
-                        Contact
-                      </a>
-                    </li>
-                  </ul>
-                </div>
-                <div>
-                  <h3 className="text-lg font-semibold text-gray-900 mb-4">
-                    Categories
-                  </h3>
-                  <ul className="space-y-2 text-gray-600">
-                    <li>
-                      <a href="#" className="hover:text-gray-900">
-                        Sofas & Seating
-                      </a>
-                    </li>
-                    <li>
-                      <a href="#" className="hover:text-gray-900">
-                        Dining Sets
-                      </a>
-                    </li>
-                    <li>
-                      <a href="#" className="hover:text-gray-900">
-                        Bedroom
-                      </a>
-                    </li>
-                    <li>
-                      <a href="#" className="hover:text-gray-900">
-                        Storage Solutions
-                      </a>
-                    </li>
-                  </ul>
-                </div>
-                <div>
-                  <h3 className="text-lg font-semibold text-gray-900 mb-4">
-                    Contact Us
-                  </h3>
-                  <ul className="space-y-2 text-gray-700">
-                    <li className="flex items-center gap-2">
-                      <FiMapPin className="text-green-600 text-xl" />
-                      Varanasi main road , TC Palya , KR Puram Bangalore 560016
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <FiPhone className="text-green-600 text-xl" />
-                      +91 9108899748
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <FiMail className="text-green-600 text-xl" />
-                      tanmayiconsulting@gmail.com
-                    </li>
-                  </ul>
-                </div>
-              </div>
-            </section>
+        <div className="container mx-auto grid md:grid-cols-4 gap-8">
+          <div>
+            <h2 className="text-2xl font-bold text-gray-900 mb-4">
+              Maruthi Furniture
+            </h2>
+            <p className="text-gray-600 mb-4">
+              Crafting premium quality furniture for over 25 years. We transform
+              houses into homes with our elegant and durable furniture
+              collections.
+            </p>
+       
+          </div>
+          <div>
+            <h3 className="text-lg font-semibold text-gray-900 mb-4">
+              Quick Links
+            </h3>
+            <ul className="space-y-2 text-gray-600">
+              <li>
+                <a
+                  href="#"
+                  className="hover:text-gray-900"
+                  onClick={() => navigate("/")}
+                >
+                  Home
+                </a>
+              </li>
+
+              <li>
+                <a
+                  href="#"
+                  className="hover:text-gray-900"
+                  onClick={() => navigate("/Product")}
+                >
+                  Products
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#"
+                  className="hover:text-gray-900"
+                  onClick={() => navigate("/Services")}
+                >
+                  Services
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#"
+                  className="hover:text-gray-900"
+                  onClick={() => navigate("/Contact")}
+                >
+                  Contact
+                </a>
+              </li>
+            </ul>
+          </div>
+        
+          <div>
+            <h3 className="text-lg font-semibold text-gray-900 mb-4">
+              Contact Us
+            </h3>
+            <ul className="space-y-2 text-gray-700">
+              <li className="flex items-center gap-2">
+                <FiMapPin className="text-green-600 text-xl" />
+                Varanasi main road , TC Palya , KR Puram Bangalore 560016
+              </li>
+              <li className="flex items-center gap-2">
+                <FiPhone className="text-green-600 text-xl" />
+                +91 9739477196
+              </li>
+              <li className="flex items-center gap-2">
+                <FiMail className="text-green-600 text-xl" />
+                marutifurniture2000@gmail.com
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
     </div>
   );
 };

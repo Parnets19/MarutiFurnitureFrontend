@@ -23,9 +23,7 @@ const Contact = () => {
 
   const fetchContactCard = async () => {
     try {
-      const res = await axios.get(
-        "https://marutifurniture.onrender.com/api/contactcards"
-      );
+      const res = await axios.get("https://maruthifurniture.in/api/contactcards");
       setcontactcard(res.data);
     } catch (error) {
       console.error("Error while fetching contactcards", error);
@@ -48,7 +46,7 @@ const Contact = () => {
     setLoading(true);
     setSuccess("");
     setError("");
- 
+
     // Validate phone number on frontend
     const phoneRegex = /^[0-9+\-\s()]+$/; // Basic phone number validation
 
@@ -60,7 +58,7 @@ const Contact = () => {
 
     try {
       const response = await axios.post(
-        "http://localhost:5005/api/contactforms",
+        "https://maruthifurniture.in/api/contactforms",
         {
           name: formData.name.trim(),
           email: formData.email.trim(),
@@ -135,45 +133,14 @@ const Contact = () => {
                 <div>
                   <h3 className="text-lg font-semibold text-gray-900">Phone</h3>
                   <p className="text-gray-600 flex items-center gap-2">
-                    <FiPhone className="text-green-600 text-xl" /> {item.phone}
+                    <FiPhone className="text-green-600 text-xl" /> +91 9739477196,+91 8217393988
                   </p>
                 </div>
                 <div>
                   <h3 className="text-lg font-semibold text-gray-900">Email</h3>
                   <p className="text-gray-600 flex items-center gap-2">
-                    <FiMail className="text-green-600 text-xl" /> {item.email}
+                    <FiMail className="text-green-600 text-xl" /> marutifurniture2000@gmail.com
                   </p>
-                </div>
-                <div>
-                  <h3 className="text-lg font-semibold text-gray-900">
-                    Follow Us
-                  </h3>
-                  <div className="flex space-x-4 mt-2">
-                    <a
-                      href={item.facebook}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-gray-600 hover:text-gray-900"
-                    >
-                      <i className="fab fa-facebook-f"></i>
-                    </a>
-                    <a
-                      href={item.instagram}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-gray-600 hover:text-gray-900"
-                    >
-                      <i className="fab fa-instagram"></i>
-                    </a>
-                    <a
-                      href={item.twitter}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-gray-600 hover:text-gray-900"
-                    >
-                      <i className="fab fa-twitter"></i>
-                    </a>
-                  </div>
                 </div>
               </div>
             </div>
@@ -279,15 +246,10 @@ const Contact = () => {
         </section>
       ))}
       {/* Contact Info & Form Section */}
-
-      {/* Contact Details Section */}
-      <section className="bg-green-100/90 py-12">
-        <div
-          className="container mx-auto px-4 grid md:grid-cols-4 gap-8"
-          data-aos="fade-up"
-        >
+      <section className="bg-green-100/90 py-12 px-6">
+        <div className="container mx-auto grid md:grid-cols-4 gap-8">
           <div>
-            <h2 className="text-2xl font-bold text-green-900 mb-4">
+            <h2 className="text-2xl font-bold text-gray-900 mb-4">
               Maruthi Furniture
             </h2>
             <p className="text-gray-600 mb-4">
@@ -295,17 +257,7 @@ const Contact = () => {
               houses into homes with our elegant and durable furniture
               collections.
             </p>
-            <div className="flex space-x-4">
-              <a href="#" className="text-gray-600 hover:text-gray-900">
-                <i className="fab fa-facebook-f"></i>
-              </a>
-              <a href="#" className="text-gray-600 hover:text-gray-900">
-                <i className="fab fa-instagram"></i>
-              </a>
-              <a href="#" className="text-gray-600 hover:text-gray-900">
-                <i className="fab fa-twitter"></i>
-              </a>
-            </div>
+           
           </div>
           <div>
             <h3 className="text-lg font-semibold text-gray-900 mb-4">
@@ -313,69 +265,61 @@ const Contact = () => {
             </h3>
             <ul className="space-y-2 text-gray-600">
               <li>
-                <a href="#" className="hover:text-gray-900">
+                <a
+                  href="/"
+                  className="hover:text-gray-900"
+                  onClick={() => navigate("/")}
+                >
                   Home
                 </a>
               </li>
+
               <li>
-                <a href="#" className="hover:text-gray-900">
-                  Product
+                <a
+                  href="/"
+                  className="hover:text-gray-900"
+                  onClick={() => navigate("/Product")}
+                >
+                  Products
                 </a>
               </li>
               <li>
-                <a href="#" className="hover:text-gray-900">
+                <a
+                  href="/"
+                  className="hover:text-gray-900"
+                  onClick={() => navigate("/Services")}
+                >
                   Services
                 </a>
               </li>
               <li>
-                <a href="#" className="hover:text-gray-900">
+                <a
+                  href="/"
+                  className="hover:text-gray-900"
+                  onClick={() => navigate("/Contact")}
+                >
                   Contact
                 </a>
               </li>
             </ul>
           </div>
-          <div>
-            <h3 className="text-lg font-semibold text-gray-900 mb-4">
-              Categories
-            </h3>
-            <ul className="space-y-2 text-gray-600">
-              <li>
-                <a href="#" className="hover:text-gray-900">
-                  Sofas & Seating
-                </a>
-              </li>
-              <li>
-                <a href="#" className="hover:text-gray-900">
-                  Dining Sets
-                </a>
-              </li>
-              <li>
-                <a href="#" className="hover:text-gray-900">
-                  Bedroom
-                </a>
-              </li>
-              <li>
-                <a href="#" className="hover:text-gray-900">
-                  Storage Solutions
-                </a>
-              </li>
-            </ul>
-          </div>
+     
           <div>
             <h3 className="text-lg font-semibold text-gray-900 mb-4">
               Contact Us
             </h3>
             <ul className="space-y-2 text-gray-700">
               <li className="flex items-center gap-2">
-                <FiMapPin className="text-green-600 text-xl" /> Varanasi main
-                road , TC Palya , KR Puram Bangalore 560016
+                <FiMapPin className="text-green-600 text-xl" />
+                Varanasi main road , TC Palya , KR Puram Bangalore 560016
               </li>
               <li className="flex items-center gap-2">
-                <FiPhone className="text-green-600 text-xl" /> +91 9108899748
+                <FiPhone className="text-green-600 text-xl" />
+                +91 9739477196
               </li>
               <li className="flex items-center gap-2">
-                <FiMail className="text-green-600 text-xl" />{" "}
-                tanmayiconsulting@gmail.com
+                <FiMail className="text-green-600 text-xl" />
+                marutifurniture2000@gmail.com
               </li>
             </ul>
           </div>

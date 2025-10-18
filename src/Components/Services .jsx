@@ -8,12 +8,12 @@ import { useNavigate } from "react-router-dom";
 
 const Services = () => {
   const navigate = useNavigate();
-  
+
   const [services, setServices] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  const API_URL = "https://marutifurniture.onrender.com/api/services";
+  const API_URL = "https://maruthifurniture.in/api/services";
 
   useEffect(() => {
     AOS.init({
@@ -114,7 +114,7 @@ const Services = () => {
     >
       {/* Hero Section */}
       <section className="relative w-full h-[500px] overflow-hidden">
-        <div className="absolute inset-0 bg-[url('https://dlifeinteriors.com/wp-content/uploads/2022/03/Tangle.jpg')] bg-cover bg-center">
+        <div className="absolute inset-0 bg-[url('https://images.pexels.com/photos/276566/pexels-photo-276566.jpeg')] bg-cover bg-center">
           <div className="absolute inset-0 bg-black/40 flex items-center justify-center">
             <h1 className="text-4xl md:text-6xl text-white font-bold text-center px-4">
               Our Furniture Services
@@ -152,7 +152,7 @@ const Services = () => {
               >
                 {service.image && (
                   <img
-                    src={`https://marutifurniture.onrender.com/services/${service.image}`}
+                    src={`https://maruthifurniture.in/services/${service.image}`}
                     alt={service.title}
                     className="w-full h-48 object-cover rounded-lg mb-4"
                   />
@@ -195,13 +195,10 @@ const Services = () => {
       </section>
 
       {/* Contact Section */}
-      <section className="bg-green-100/95 py-12">
-        <div
-          className="container mx-auto px-4 grid md:grid-cols-4 gap-8"
-          data-aos="fade-up"
-        >
+      <section className="bg-green-100/90 py-12 px-6">
+        <div className="container mx-auto grid md:grid-cols-4 gap-8">
           <div>
-            <h2 className="text-2xl font-bold text-green-900 mb-4">
+            <h2 className="text-2xl font-bold text-gray-900 mb-4">
               Maruthi Furniture
             </h2>
             <p className="text-gray-600 mb-4">
@@ -209,17 +206,6 @@ const Services = () => {
               houses into homes with our elegant and durable furniture
               collections.
             </p>
-            <div className="flex space-x-4">
-              <a href="#" className="text-gray-600 hover:text-gray-900">
-                <i className="fab fa-facebook-f"></i>
-              </a>
-              <a href="#" className="text-gray-600 hover:text-gray-900">
-                <i className="fab fa-instagram"></i>
-              </a>
-              <a href="#" className="text-gray-600 hover:text-gray-900">
-                <i className="fab fa-twitter"></i>
-              </a>
-            </div>
           </div>
           <div>
             <h3 className="text-lg font-semibold text-gray-900 mb-4">
@@ -227,54 +213,45 @@ const Services = () => {
             </h3>
             <ul className="space-y-2 text-gray-600">
               <li>
-                <a href="#" className="hover:text-gray-900">
+                <a
+                  href="#"
+                  className="hover:text-gray-900"
+                  onClick={() => navigate("/")}
+                >
                   Home
                 </a>
               </li>
+
               <li>
-                <a href="#" className="hover:text-gray-900">
-                  Product
+                <a
+                  href="#"
+                  className="hover:text-gray-900"
+                  onClick={() => navigate("/Product")}
+                >
+                  Products
                 </a>
               </li>
               <li>
-                <a href="#" className="hover:text-gray-900">
+                <a
+                  href="#"
+                  className="hover:text-gray-900"
+                  onClick={() => navigate("/Services")}
+                >
                   Services
                 </a>
               </li>
               <li>
-                <a href="#" className="hover:text-gray-900">
+                <a
+                  href="#"
+                  className="hover:text-gray-900"
+                  onClick={() => navigate("/Contact")}
+                >
                   Contact
                 </a>
               </li>
             </ul>
           </div>
-          <div>
-            <h3 className="text-lg font-semibold text-gray-900 mb-4">
-              Categories
-            </h3>
-            <ul className="space-y-2 text-gray-600">
-              <li>
-                <a href="#" className="hover:text-gray-900">
-                  Sofas & Seating
-                </a>
-              </li>
-              <li>
-                <a href="#" className="hover:text-gray-900">
-                  Dining Sets
-                </a>
-              </li>
-              <li>
-                <a href="#" className="hover:text-gray-900">
-                  Bedroom
-                </a>
-              </li>
-              <li>
-                <a href="#" className="hover:text-gray-900">
-                  Storage Solutions
-                </a>
-              </li>
-            </ul>
-          </div>
+
           <div>
             <h3 className="text-lg font-semibold text-gray-900 mb-4">
               Contact Us
@@ -286,11 +263,11 @@ const Services = () => {
               </li>
               <li className="flex items-center gap-2">
                 <FiPhone className="text-green-600 text-xl" />
-                +91 9108899748
+                +91 9739477196
               </li>
               <li className="flex items-center gap-2">
                 <FiMail className="text-green-600 text-xl" />
-                tanmayiconsulting@gmail.com
+                marutifurniture2000@gmail.com
               </li>
             </ul>
           </div>

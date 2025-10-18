@@ -12,7 +12,7 @@ const Login = () => {
     // Simple authentication logic
     if (email === "admin@example.com" && password === "admin") {
       localStorage.setItem("isLoggedIn", "true");
-      navigate("/admin/banner"); // redirect to admin panel
+      navigate("/admin"); // redirect to admin panel
     } else {
       alert("Invalid credentials");
     }

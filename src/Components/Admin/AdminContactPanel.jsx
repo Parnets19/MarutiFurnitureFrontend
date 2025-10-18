@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Trash2 } from "lucide-react";
 import axios from "axios";
 
-const API_URL = "https://marutifurniture.onrender.com/api/contactforms";
+const API_URL = "https://maruthifurniture.in/api/contactforms";
 
 const AdminContactPanel = () => {
   const [contacts, setContacts] = useState([]);

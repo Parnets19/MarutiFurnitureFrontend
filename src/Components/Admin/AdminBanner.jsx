@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect } from "react";
 import { Plus, Edit, Trash2, Save, X } from "lucide-react";
 import axios from "axios";
 
-const API_URL = "http://localhost:5005/api/banners";
+const API_URL = "https://maruthifurniture.in/api/banners";
 
 const AdminBanner = () => {
   const [items, setItems] = useState([]);
@@ -80,7 +80,7 @@ const AdminBanner = () => {
       title: banner.title,
       text: banner.text,
       description: banner.description || "", // load description on edit
-      image: `http://localhost:5005/banner/${banner.image}`,
+      image: `https://maruthifurniture.in/banner/${banner.image}`,
       file: null,
     });
     setEditingIndex(index);
@@ -223,7 +223,7 @@ const AdminBanner = () => {
                     <td className="p-4">{index + 1}</td>
                     <td className="p-4">
                       <img
-                        src={`http://localhost:5005/banner/${item.image}`}
+                        src={`https://maruthifurniture.in/banner/${item.image}`}
                         alt={item.title}
                         className="w-20 h-12 object-cover rounded-lg"
                       />

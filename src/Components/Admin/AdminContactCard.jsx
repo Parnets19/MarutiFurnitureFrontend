@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import { Plus, Save, X, Edit, Trash2 } from "lucide-react";
 import axios from "axios";
 
-const API_URL = "https://marutifurniture.onrender.com/api/contactcards"; // Replace with your backend URL
+const API_URL = "https://maruthifurniture.in/api/contactcards"; // Replace with your backend URL
 
 const AdminContactCard = () => {
   const [form, setForm] = useState({

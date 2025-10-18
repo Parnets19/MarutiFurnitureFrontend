@@ -4,11 +4,11 @@ import { FiMapPin, FiPhone, FiMail } from "react-icons/fi";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 
-const API_URL = "https://marutifurniture.onrender.com/api/products";
+const API_URL = "https://maruthifurniture.in/api/products";
 
 const Product = () => {
   const navigate = useNavigate();
-  
+
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [showModal, setShowModal] = useState(false);
   const [enquiryForm, setEnquiryForm] = useState({
@@ -145,7 +145,7 @@ const Product = () => {
               <div className="relative overflow-hidden">
                 {product.image ? (
                   <img
-                    src={`https://marutifurniture.onrender.com/products/${product.image}`}
+                    src={`https://maruthifurniture.in/products/${product.image}`}
                     alt={product.title}
                     className="w-full h-72 object-cover group-hover:scale-110 transition-transform duration-700"
                     onError={(e) => {
@@ -271,17 +271,7 @@ const Product = () => {
               houses into homes with our elegant and durable furniture
               collections.
             </p>
-            <div className="flex space-x-4">
-              <a href="#" className="text-gray-600 hover:text-gray-900">
-                Facebook
-              </a>
-              <a href="#" className="text-gray-600 hover:text-gray-900">
-                Instagram
-              </a>
-              <a href="#" className="text-gray-600 hover:text-gray-900">
-                Twitter
-              </a>
-            </div>
+        
           </div>
           <div>
             <h3 className="text-lg font-semibold text-gray-900 mb-4">
@@ -289,55 +279,45 @@ const Product = () => {
             </h3>
             <ul className="space-y-2 text-gray-600">
               <li>
-                <a href="#" className="hover:text-gray-900">
+                <a
+                  href="#"
+                  className="hover:text-gray-900"
+                  onClick={() => navigate("/")}
+                >
                   Home
                 </a>
               </li>
 
               <li>
-                <a href="#" className="hover:text-gray-900">
-                  Product
+                <a
+                  href="#"
+                  className="hover:text-gray-900"
+                  onClick={() => navigate("/Product")}
+                >
+                  Products
                 </a>
               </li>
               <li>
-                <a href="#" className="hover:text-gray-900">
+                <a
+                  href="#"
+                  className="hover:text-gray-900"
+                  onClick={() => navigate("/Services")}
+                >
                   Services
                 </a>
               </li>
               <li>
-                <a href="#" className="hover:text-gray-900">
+                <a
+                  href="#"
+                  className="hover:text-gray-900"
+                  onClick={() => navigate("/Contact")}
+                >
                   Contact
                 </a>
               </li>
             </ul>
           </div>
-          <div>
-            <h3 className="text-lg font-semibold text-gray-900 mb-4">
-              Categories
-            </h3>
-            <ul className="space-y-2 text-gray-600">
-              <li>
-                <a href="#" className="hover:text-gray-900">
-                  Sofas & Seating
-                </a>
-              </li>
-              <li>
-                <a href="#" className="hover:text-gray-900">
-                  Dining Sets
-                </a>
-              </li>
-              <li>
-                <a href="#" className="hover:text-gray-900">
-                  Bedroom
-                </a>
-              </li>
-              <li>
-                <a href="#" className="hover:text-gray-900">
-                  Storage Solutions
-                </a>
-              </li>
-            </ul>
-          </div>
+         
           <div>
             <h3 className="text-lg font-semibold text-gray-900 mb-4">
               Contact Us
@@ -349,11 +329,11 @@ const Product = () => {
               </li>
               <li className="flex items-center gap-2">
                 <FiPhone className="text-green-600 text-xl" />
-                +91 9108899748
+                +91 9739477196
               </li>
               <li className="flex items-center gap-2">
                 <FiMail className="text-green-600 text-xl" />
-                tanmayiconsulting@gmail.com
+                marutifurniture2000@gmail.com
               </li>
             </ul>
           </div>
